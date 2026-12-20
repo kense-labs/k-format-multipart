@@ -1,7 +1,7 @@
 namespace format_multipart;
 
 import std;
-import .internal.core;
+import .internal.format_multipart_core;
 
 struct FormPart {
     name:     u8[..31]  = "",
@@ -18,7 +18,7 @@ fn multipart_diagnostic(rc: i64) -> const u8[:] {
 
 fn read_part(raw: const u8[:], out: FormPart&) -> i64 {
     out = FormPart { .. };
-    let h_end, b_start = core::find_header_body_split(raw);
+    let h_end, b_start = format_multipart_core::find_header_body_split(raw);
     if h_end < 0 {
         return 1;
     }
@@ -27,7 +27,7 @@ fn read_part(raw: const u8[:], out: FormPart&) -> i64 {
     if body.len > 127 {
         return 3;
     }
-    let ns, ne, ok_n = core::extract_quoted_param(hdr, "; name=\"");
+    let ns, ne, ok_n = format_multipart_core::extract_quoted_param(hdr, "; name=\"");
     if !ok_n || ne <= ns {
         return 2;
     }
@@ -35,7 +35,7 @@ fn read_part(raw: const u8[:], out: FormPart&) -> i64 {
         return 3;
     }
     var fname: u8[..47] = "";
-    let fs, fe, ok_f = core::extract_quoted_param(hdr, "filename=\"");
+    let fs, fe, ok_f = format_multipart_core::extract_quoted_param(hdr, "filename=\"");
     if ok_f && fe - fs <= 47 {
         fname = hdr[fs..fe];
     }
