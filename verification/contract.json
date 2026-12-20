@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 7578 multipart/form-data 分块表单解析，提取 Content-Disposition 的 name/filename 与正文载荷，兼容 CRLF/LF 并拒绝缺失头分隔符或 name 属性。",
+  "domain": "覆盖 CRLF/LF 分隔、含/不含 filename、缺失 name 属性与缺失头体空行共 24 组样本。",
+  "mutant": [
+    "if !ok_n || ne <= ns {",
+    "if !ok_n && ne <= ns {"
+  ]
+}
