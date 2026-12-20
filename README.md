@@ -1,6 +1,6 @@
 # k-format-multipart
 
-K0351 · 分块表单 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0351 · 分块表单 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 7578 multipart/form-data 分块表单解析，提取 Content-Disposition 的 name/filename 与正文载荷，兼容 CRLF/LF 并拒绝缺失头分隔符或 name 属性。
 
@@ -11,7 +11,7 @@ RFC 7578 multipart/form-data 分块表单解析，提取 Content-Disposition 的
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import format_multipart;`：
 
 ```sh
-k add kense-labs/k-format-multipart --version "^0.1.0"
+k add kense-labs/k-format-multipart --version "^0.1.1"
 k lock
 k audit
 ```
