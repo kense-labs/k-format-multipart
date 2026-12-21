@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `961154572672063f191605c492be24e0c4fd5768`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `800ca38594077f1502055449d8254917c6ce8df8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 7578 multipart/form-data 分块表单解析，提取 Content-Disposition 的 name/filename 与正文载荷，兼容 CRLF/LF 并拒绝缺失头分隔符或 name 属性。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 4 个，为假的有 20 个。
 - 输入边界为覆盖 CRLF/LF 分隔、含/不含 filename、缺失 name 属性与缺失头体空行共 24 组样本。
