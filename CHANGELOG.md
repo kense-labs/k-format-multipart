@@ -2,6 +2,14 @@
 
 All notable changes to `k-format-multipart` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `extract_boundary(content_type, out)`: extract quoted or unquoted `boundary=` parameter from a `Content-Type` header.
+- `count_parts(payload, boundary)`: count multipart parts delimited by `--<boundary>`.
+- `next_part(payload, boundary, pos, out)`: iterate and parse parts sequentially from a multipart payload.
+- `write_part(part, boundary, out)`: serialize a `FormPart` with boundary framing.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

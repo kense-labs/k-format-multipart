@@ -39,4 +39,24 @@ fn main() {
             }
         }
     }
+
+    var bnd: u8[..63] = "";
+    let ok_b1 = format_multipart::extract_boundary("multipart/form-data; boundary=XYZ", bnd);
+    law(idx, true, ok_b1, bnd[..] == "XYZ");
+    idx += 1;
+
+    let payload = "--XYZ\r\nContent-Disposition: form-data; name=\"k1\"\r\n\r\nv1\r\n--XYZ\r\nContent-Disposition: form-data; name=\"k2\"; filename=\"a.txt\"\r\n\r\nv2\r\n--XYZ--\r\n";
+    let cnt = format_multipart::count_parts(payload, "XYZ");
+    var pos: i64 = 0;
+    var p1 = format_multipart::FormPart { .. };
+    var p2 = format_multipart::FormPart { .. };
+    let rc1 = format_multipart::next_part(payload, "XYZ", pos, p1);
+    let rc2 = format_multipart::next_part(payload, "XYZ", pos, p2);
+    let rc3 = format_multipart::next_part(payload, "XYZ", pos, p2);
+    law(idx, true, rc1 == 0 && rc2 == 0, cnt == 2 && p1.name[..] == "k1" && p1.body[..] == "v1" && p2.filename[..] == "a.txt" && rc3 == -1);
+    idx += 1;
+
+    var wire: u8[..255] = "";
+    let rcw = format_multipart::write_part(p2, "XYZ", wire);
+    law(idx, true, rcw == 0, wire.len > 0);
 }

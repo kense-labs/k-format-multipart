@@ -3,8 +3,12 @@
 建议导入名为 `format_multipart`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_part(input, options) -> Result
-multipart_diagnostic(error) -> Diagnostic
+read_part(raw, out) -> i64
+extract_boundary(content_type, out) -> bool
+count_parts(payload, boundary) -> i64
+next_part(payload, boundary, pos, out) -> i64
+write_part(part, boundary, out) -> i64
+multipart_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
