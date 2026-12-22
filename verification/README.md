@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `800ca38594077f1502055449d8254917c6ce8df8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `f58d3e1d60837dcd226332da14564b736b780712`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 7578 multipart/form-data 分块表单解析，提取 Content-Disposition 的 name/filename 与正文载荷，兼容 CRLF/LF 并拒绝缺失头分隔符或 name 属性。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 4 个，为假的有 20 个。
+- [独立判据及枚举](model.k) 生成 27 个观察值，期望为真的有 7 个，为假的有 20 个。
 - 输入边界为覆盖 CRLF/LF 分隔、含/不含 filename、缺失 name 属性与缺失头体空行共 24 组样本。
-- 契约文件 SHA-256 为 `17f96fcf0c21374afed57a8e9d8b024de90696472cea80074736800ed0e888e0`。
+- 契约文件 SHA-256 为 `0b1e3d89ca6e22f1a5f884cbe21a01167f84be9b185ea1f85494d7f777d1b223`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
+states: 53 generated, 27 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=26 Evaluate=26
 VERDICT: PASS
-states: 49 generated, 25 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=24 Evaluate=24
+states: 55 generated, 28 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=27 Evaluate=27
 VERDICT: PASS
 ```
 
